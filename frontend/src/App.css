@@ -1,0 +1,62 @@
+.vh-93{
+  height:93vh;
+}
+.vh-7{
+  height:7vh;
+}
+
+.sroll{
+  overflow: auto;
+
+}
+.scroll::-webkit-scrollbar{
+  display: none;
+}
+
+.text-justify{
+  text-align: justify;
+
+}
+
+
+
+/* navbar styles */
+.navbar-brand img {
+  height: 80px;
+  width: auto;
+}
+
+.navbar-nav .nav-link {
+  padding: 0 15px;
+}
+
+
+@media (max-width: 768px) {
+  .navbar-brand img {
+    height: 50px; 
+  }
+
+  .navbar {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .navbar-nav .nav-link {
+    padding: 5px 10px; 
+  }
+ 
+}
+textarea::placeholder{
+  color: rgba(255, 255, 255, 0.7) !important;
+  opacity: 1; 
+}
+
+
+input::placeholder {
+  color: rgba(255, 255, 255, 0.7) !important;
+  opacity: 1; 
+}
+input:focus {
+  border-color: white !important; 
+  box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.25) !important;
+}
