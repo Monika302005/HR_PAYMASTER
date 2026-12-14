@@ -28,36 +28,44 @@ salrouter.post("/", async (req, res) => {
     }
     });
 
-    salrouter.patch("/send/:id", async (req, res) => {
-        try {
-          const id = req.params.id;
-          const result = await Salary.findByIdAndUpdate(id, req.body);
-          return res.send({ msg: "Success" });
-        } catch (error) {
-          return res.send({ msg: error });
-        }
-      });
+salrouter.patch("/send/:id", async (req, res) => {
+  try {
+    const id = req.params.id;
+    const result = await Salary.findByIdAndUpdate(id, req.body, { new: true });
+    if (!result) {
+      return res.status(404).send({ msg: "Salary record not found" });
+    }
+    return res.send({ msg: "Success" });
+  } catch (error) {
+    return res.status(500).send({ msg: "Error Updating Salary" });
+  }
+});
 
-
-      // Edit Salary
+// Edit Salary
 salrouter.patch("/edit/:id", async (req, res) => {
   try {
-      const id = req.params.id;
-      await Salary.findByIdAndUpdate(id, req.body);
-      return res.send({ msg: "Success" });
+    const id = req.params.id;
+    const result = await Salary.findByIdAndUpdate(id, req.body, { new: true });
+    if (!result) {
+      return res.status(404).send({ msg: "Salary record not found" });
+    }
+    return res.send({ msg: "Success" });
   } catch (error) {
-      return res.status(500).send({ msg: "Error Updating Salary" });
+    return res.status(500).send({ msg: "Error Updating Salary" });
   }
 });
 
 // Delete Salary
 salrouter.delete("/delete/:id", async (req, res) => {
   try {
-      const id = req.params.id;
-      await Salary.findByIdAndDelete(id);
-      return res.send({ msg: "Success" });
+    const id = req.params.id;
+    const result = await Salary.findByIdAndDelete(id);
+    if (!result) {
+      return res.status(404).send({ msg: "Salary record not found" });
+    }
+    return res.send({ msg: "Success" });
   } catch (error) {
-      return res.status(500).send({ msg: "Error Deleting Salary" });
+    return res.status(500).send({ msg: "Error Deleting Salary" });
   }
 });
 

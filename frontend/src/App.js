@@ -56,13 +56,13 @@ function App() {
         <Route path="/handelpenquery" element={<HandelPenQuery />} />
         <Route path="/handelproquery" element={<HandelProQuery />} />
         <Route path="/adattendance" element={<AttendanceManagement />} />
-        <Route path="/uattendance" element={<UserAttendance/>} />
+        <Route path="/uattendance" element={<UserAttendance />} />
         <Route path="/editquery/:id" element={<Editquery />} />
         <Route path="/viewalluser" element={<Viewalluser />} />
         <Route path="/viewsal" element={<ViewSal />} />
         <Route path="/topnav" element={<Topnav />} />
+        <Route path="/Learn" element={<LearnMore />} />
         <Route path="/:a" element={<Error />} />
-<Route path="/Learn" element={<LearnMore />} />
       </Routes>
     </BrowserRouter>
   );

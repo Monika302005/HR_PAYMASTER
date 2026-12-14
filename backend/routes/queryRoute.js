@@ -4,45 +4,69 @@ const Query = require('../models/query');
 const User = require("../models/User");
 
 // Get all queries
-queryRoute.get('/getquery', async (req, res) => {
+queryRoute.get("/getquery", async (req, res) => {
+  try {
     const result = await Query.find();
     res.send(result);
+  } catch (error) {
+    res.status(500).json({ message: "Error fetching queries" });
+  }
 });
 
 // Get pending queries for a user
-queryRoute.get('/getpenquery/:id', async (req, res) => {
-    const id = req.params.id;
+queryRoute.get("/getpenquery/:id", async (req, res) => {
+  const id = req.params.id;
+  try {
     const result = await Query.find({ uid: id, status: "pen" });
-    res.send({ msg: "Success", result: result });
+    res.send({ msg: "Success", result });
+  } catch (error) {
+    res.status(500).json({ message: "Error fetching pending queries" });
+  }
 });
 
 // Get processing queries for a user
-queryRoute.get('/getproquery/:id', async (req, res) => {
-    const id = req.params.id;
+queryRoute.get("/getproquery/:id", async (req, res) => {
+  const id = req.params.id;
+  try {
     const result = await Query.find({ uid: id, status: "pro" });
-    res.send({ msg: "Success", result: result });
+    res.send({ msg: "Success", result });
+  } catch (error) {
+    res.status(500).json({ message: "Error fetching processing queries" });
+  }
 });
 
 // Get completed queries for a user
-queryRoute.get('/getcomquery/:id', async (req, res) => {
-    const id = req.params.id;
+queryRoute.get("/getcomquery/:id", async (req, res) => {
+  const id = req.params.id;
+  try {
     const result = await Query.find({ uid: id, status: "com" });
-    console.log(result);
-    res.send({ msg: "Success", result: result });
+    res.send({ msg: "Success", result });
+  } catch (error) {
+    res.status(500).json({ message: "Error fetching completed queries" });
+  }
 });
 
 // Add a new query
-queryRoute.post('/addquery', async (req, res) => {
-    const query = req.body;
+queryRoute.post("/addquery", async (req, res) => {
+  try {
     const { uid } = req.body;
+    if (!uid) {
+      return res.status(400).json({ msg: "User ID (uid) is required" });
+    }
 
-    console.log(req.body);
     const user = await User.findById(uid);
-    await user.querycount++;
-    await user.save();
-    console.log(query);
+    if (!user) {
+      return res.status(404).json({ msg: "User not found" });
+    }
+
     const result = await Query.create(req.body);
-    res.send({ msg: "Query added" });
+    user.querycount = (user.querycount || 0) + 1;
+    await user.save();
+
+    res.status(201).send({ msg: "Query added", result });
+  } catch (error) {
+    res.status(500).json({ msg: "Error adding query" });
+  }
 });
 
 // Get user query counts

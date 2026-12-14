@@ -58,7 +58,14 @@ router.get("/getallcomp", async (req, res) => {
 router.get("/changetopro/:id", async (req, res) => {
   const id = req.params.id;
   try {
-    const query = await Query.findByIdAndUpdate(id, { status: "pro" });
+    const query = await Query.findByIdAndUpdate(
+      id,
+      { status: "pro" },
+      { new: true }
+    );
+    if (!query) {
+      return res.status(404).json({ message: "Query not found" });
+    }
     res.json({ query, success: true });
   } catch (error) {
     res.status(500).json({ message: "Error updating query status" });
@@ -69,7 +76,14 @@ router.get("/changetopro/:id", async (req, res) => {
 router.get("/changetocomp/:id", async (req, res) => {
   const id = req.params.id;
   try {
-    const query = await Query.findByIdAndUpdate(id, { status: "com" });
+    const query = await Query.findByIdAndUpdate(
+      id,
+      { status: "com" },
+      { new: true }
+    );
+    if (!query) {
+      return res.status(404).json({ message: "Query not found" });
+    }
     res.json({ query, success: true });
   } catch (error) {
     res.status(500).json({ message: "Error updating query status" });
